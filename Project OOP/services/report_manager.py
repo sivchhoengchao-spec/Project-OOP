@@ -1,6 +1,7 @@
-import json
-import os
 
+from core.bank import Bank
+from services.transaction_manager import TransactionManager
+ 
 class ReportManager:
 
     def __init__(self, bank, transaction_manager):
@@ -47,23 +48,6 @@ class ReportManager:
             print("Balance:", account.balance)
             print("------------------------")
 
-    def DataManager_load_data(self):
+    
 
-        "load the data from the JSON file"
-        try:
-
-            with open("accounts.json", "r") as file:
-                data = json.load(file)
-            
-            return data
-
-        except FileNotFoundError:
-            print("File not found.")
-            return []
-
-    def DataManager_save_data(self):
-
-        "save the data to the JSON file"
-        if os.path.exists("accounts.json"):
-            with open("accounts.json", "w") as file:
-                json.dump(self.accounts, file, indent=4)
+    

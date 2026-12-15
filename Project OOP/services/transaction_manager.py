@@ -1,9 +1,4 @@
 
-from pathlib import Path
-import sys
-project_root = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(project_root))
-
 from models.transaction import Transaction
 import pandas as pd
 
@@ -121,3 +116,4 @@ class TransactionManager:
                 history.append(transaction)
 
         return history
+    

@@ -3,6 +3,11 @@ import json
 import os
 
 class Data_manager:
+
+    def __init__(self, bank , transaction_manager):
+        
+        self.bank = bank
+        self.transaction_manager = transaction_manager
     
     def DataManager_load_data(self):
 

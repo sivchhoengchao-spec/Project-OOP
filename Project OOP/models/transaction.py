@@ -1,5 +1,5 @@
 '''Transaction Class'''
-from models.bank_account import bank_account
+from models.bank_account import BankAccount
 class Transaction:
     def __init__(self, transaction_id, transaction_type, amount, date, description=""):
         self.transaction_id = transaction_id

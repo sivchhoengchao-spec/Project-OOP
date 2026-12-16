@@ -1,9 +1,9 @@
 from core.bank import Bank
-
+from models.bank_account import BankAccount
 from services.account_manager import AccountManager
 from services.transaction_manager import TransactionManager
 from services.report_manager import ReportManager
-from services.Data_manager import DataManager
+from services.Data_manager import Data_manager
 
 from core.bank_system import BankSystem
 
@@ -23,20 +23,13 @@ def main():
         transaction_manager
     )
 
-    data_manager = DataManager(
-        bank,
-        transaction_manager
-    )
+    data_manager = Data_manager( bank, transaction_manager )
 
     "Step 3: Load saved data"
-    data_manager.load_data()
+    data_manager.DataManager_load_data()
 
     " Step 4: Create BankSystem object"
-    bank_system = BankSystem(
-        account_manager,
-        transaction_manager,
-        report_manager
-    )
+    bank_system = BankSystem( account_manager,transaction_manager, report_manager, data_manager)
 
     # Step 5: Run the banking system
     try:
@@ -53,4 +46,5 @@ def main():
 
 " Main program"
 if __name__ == "__main__":
+
     main()

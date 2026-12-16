@@ -1,15 +1,13 @@
-from services.account_manager import AccountManager
-from services.transaction_manager import TransactionManager
-from services.report_manager import ReportManager
-from services.Data_manager import Data_manager
 
-class BankSytem:
 
-    def __init__(self, account_manager,transaction_manager , report_manager ):
+class BankSystem:
+
+    def __init__(self, account_manager,transaction_manager , report_manager,data_manager ):
 
         self.account_manager = account_manager
         self.transaction_manager = transaction_manager
         self.report_manager = report_manager
+        self.data_manager = data_manager
 
         self.running = True
 

@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-
 from models.customer import Customer
 from models.bank_account import BankAccount
 
@@ -97,7 +95,6 @@ class AccountManager:
     def delete_account(self, account_number):
 
         return self.bank.remove_account(account_number)
-=======
+
 from core.bank import Bank
 from models.bank_account import BankAccount
->>>>>>> 5a3512f7ec27fe5fa29574aa41a18c69c3075863

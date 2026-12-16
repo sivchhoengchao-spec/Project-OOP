@@ -1,0 +1,55 @@
+from core.bank import Bank
+from core.bank_system import BankSystem
+
+from services.account_manager import AccountManager
+from services.transaction_manager import TransactionManager
+from services.report_manager import ReportManager
+from services.Data_manager import DataManager
+
+
+def main():
+
+    # Step 1: Create Bank object
+    bank = Bank()
+
+    # Step 2: Create Manager objects
+    account_manager = AccountManager(bank)
+
+    transaction_manager = TransactionManager(bank)
+
+    report_manager = ReportManager(
+        bank,
+        transaction_manager
+    )
+
+    data_manager = DataManager(
+        bank,
+        transaction_manager
+    )
+
+    "Step 3: Load saved data"
+    data_manager.load_data()
+
+    " Step 4: Create BankSystem object"
+    bank_system = BankSystem(
+        account_manager,
+        transaction_manager,
+        report_manager
+    )
+
+    # Step 5: Run the banking system
+    try:
+        bank_system.run()
+
+    except KeyboardInterrupt:
+        print("\nProgram interrupted.")
+
+    finally:
+
+        " Step 6: Save data before closing"
+        data_manager.save_data()
+
+
+" Main program"
+if __name__ == "__main__":
+    main()

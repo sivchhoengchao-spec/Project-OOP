@@ -2,7 +2,7 @@ from core.bank import Bank
 import json
 import os
 
-class Data_manager:
+class DataManager:
     
     def DataManager_load_data(self):
 

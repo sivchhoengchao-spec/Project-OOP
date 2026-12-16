@@ -1,9 +1,9 @@
-
 from models.transaction import Transaction
 import pandas as pd
 
 '''Transaction Manager'''
 class TransactionManager:
+    
     def __init__(self, bank):
         self.bank = bank
         self.transactions = []

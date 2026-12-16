@@ -1,11 +1,10 @@
 from core.bank import Bank
+from core.bank_system import BankSystem
 
 from services.account_manager import AccountManager
 from services.transaction_manager import TransactionManager
 from services.report_manager import ReportManager
 from services.Data_manager import DataManager
-
-from core.bank_system import BankSystem
 
 
 def main():

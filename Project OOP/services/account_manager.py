@@ -4,15 +4,14 @@ from models.bank_account import BankAccount
 class AccountManager:
     def __init__(self, bank):
         self.bank = bank
-        self.__account_counter = 1000000001
+        self.__account_counter = 0
     def generate_account_number(self):
         while True:
-            account_number = str(self.__account_counter)
+            account_number = str(self.__account_counter).zfill(9)
             self.__account_counter += 1
 
             if self.bank.find_account(account_number) is None:
                 return account_number
-
     # Create a new account
     def create_account(self, name, phone, address):
         account_number = self.generate_account_number()
@@ -43,19 +42,49 @@ class AccountManager:
 
     # Display all accounts
     def display_all_accounts(self):
-
         accounts = self.bank.get_all_accounts()
 
-        return accounts
+        if not accounts:
+            print("No accounts found.")
+            return
 
-    # Search by account number
+        # Table header
+        print("=" * 105)
+        print(
+            f"{'Account Number':<18}"
+            f"{'Name':<20}"
+            f"{'Phone Number':<18}"
+            f"{'Address':<25}"
+            f"{'Balance':>15}$"
+        )
+        print("=" * 105)
+
+        # Table data
+        for account in accounts:
+            print(
+                f"{account.account_number:<18}"
+                f"{account.customer.name:<20}"
+                f"{account.customer.phone:<18}"
+                f"{account.customer.address:<25}"
+                f"{account.balance:>15,.2f}$"
+            )
+
+        print("=" * 105)
+    "Search by account number"
     def search_by_account_number(self, account_number):
 
         account = self.bank.find_account(account_number)
 
-        return account
+        if account:
+            print("Account Number:", account.account_number)
+            print("Customer Name:", account.customer.name)
+            print("Phone Number:", account.customer.phone)
+            print("Address:", account.customer.address)
+        else:
+            print("Account not found!")
 
-    # Search by customer name
+
+    "Search by customer name"
     def search_by_customer_name(self, name):
 
         accounts = self.bank.get_all_accounts()
@@ -81,6 +110,7 @@ class AccountManager:
         account = self.bank.find_account(account_number)
 
         if account is None:
+            print("account is not found")
             return False
 
         account.customer.update_information(
@@ -96,5 +126,3 @@ class AccountManager:
 
         return self.bank.remove_account(account_number)
 
-from core.bank import Bank
-from models.bank_account import BankAccount

@@ -1,4 +1,5 @@
 from models.transaction import Transaction
+from datetime import date
 import pandas as pd
 
 '''Transaction Manager'''
@@ -8,6 +9,7 @@ class TransactionManager:
         self.bank = bank
         self.transactions = []
         self.transaction_id = 1
+        self.date = date.today()
 
 
     '''Deposit'''
@@ -57,7 +59,7 @@ class TransactionManager:
         self.transaction_id += 1
         print("Withdrawal successful!")
 
-    "Transfer"
+    '''Transfer'''
     def transfer(self, from_account, to_account, amount):
         sender = self.bank.find_account(from_account)
         receiver = self.bank.find_account(to_account)

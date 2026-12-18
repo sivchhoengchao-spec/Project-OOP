@@ -9,10 +9,13 @@ class Bank:
             return False
         self.__accounts[account_number] = account
         return True
+    
     def get_all_accounts(self):
         return list(self.__accounts.values())
+    
     def find_account(self, account_number):
         return self.__accounts.get(account_number)
+    
     def remove_account(self, account_number):
         if account_number in self.__accounts:
             del self.__accounts[account_number]

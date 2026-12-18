@@ -1,0 +1,22 @@
+[
+    {
+        "account_number": "000000001",
+        "balance": "800",
+        "customer": {
+            "customer_id": "CUS000000001",
+            "name": "Kazuno",
+            "phone": "078899404",
+            "address": "Takeo"
+        }
+    },
+    {
+        "account_number": "000000002",
+        "balance": "1000",
+        "customer": {
+            "customer_id": "CUS000000002",
+            "name": "Chhun Sorphorn",
+            "phone": "012586796",
+            "address": "Phnom Penh"
+        }
+    }
+]

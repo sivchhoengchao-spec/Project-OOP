@@ -1,4 +1,3 @@
-
 from core.bank import Bank
 from services.transaction_manager import TransactionManager
  
@@ -11,7 +10,7 @@ class ReportManager:
     def view_transaction_history(self, account_number):
 
         "Step 1: Find the account"
-        account = self.find_account(account_number)
+        account = self.bank.find_account(account_number)
 
         if account is None:
             print("Account not found.")

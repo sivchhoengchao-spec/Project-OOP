@@ -48,8 +48,8 @@ class data_manager:
             print("File not found!")
 
         except json.JSONDecodeError:
-            print("JSON file is empty or invalid.")
-    # Save data
+            print("JSON file is empty or invalid!")
+        # Save data
     def DataManager_save_data(self):
 
         accounts_data = []

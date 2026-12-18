@@ -4,15 +4,14 @@ from models.bank_account import BankAccount
 class AccountManager:
     def __init__(self, bank):
         self.bank = bank
-        self.__account_counter = 1000000001
+        self.__account_counter = 0
     def generate_account_number(self):
         while True:
-            account_number = str(self.__account_counter)
+            account_number = str(self.__account_counter).zfill(9)
             self.__account_counter += 1
 
             if self.bank.find_account(account_number) is None:
                 return account_number
-
     # Create a new account
     def create_account(self, name, phone, address):
         account_number = self.generate_account_number()

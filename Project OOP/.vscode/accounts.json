@@ -28,5 +28,15 @@
             "phone": "012431431",
             "address": "dnfjwdnfwj"
         }
+    },
+    {
+        "account_number": "000000003",
+        "balance": "0",
+        "customer": {
+            "customer_id": "CUS000000003",
+            "name": "fdff",
+            "phone": "4545",
+            "address": "fgfg"
+        }
     }
 ]

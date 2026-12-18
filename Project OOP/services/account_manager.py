@@ -48,27 +48,28 @@ class AccountManager:
             print("No accounts found.")
             return
 
-    # Table header
-        print("=" * 85)
+        # Table header
+        print("=" * 105)
         print(
             f"{'Account Number':<18}"
             f"{'Name':<20}"
             f"{'Phone Number':<18}"
             f"{'Address':<25}"
+            f"{'Balance':>15}$"
         )
-        print("=" * 85)
+        print("=" * 105)
 
-    # Table data
+        # Table data
         for account in accounts:
             print(
                 f"{account.account_number:<18}"
                 f"{account.customer.name:<20}"
                 f"{account.customer.phone:<18}"
                 f"{account.customer.address:<25}"
+                f"{account.balance:>15,.2f}$"
             )
 
-        print("=" * 85)
-       
+        print("=" * 105)
     "Search by account number"
     def search_by_account_number(self, account_number):
 

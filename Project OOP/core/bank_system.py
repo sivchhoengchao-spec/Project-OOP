@@ -2,7 +2,8 @@
 
 class BankSystem:
 
-    def __init__(self, account_manager,transaction_manager , report_manager,data_manager ):
+    def __init__(self, account_manager, transaction_manager,
+                 report_manager, data_manager):
 
         self.account_manager = account_manager
         self.transaction_manager = transaction_manager
@@ -11,6 +12,7 @@ class BankSystem:
 
         self.running = True
 
+    "Display menu"
     def show_menu(self):
 
         print("\n===== BANK MANAGEMENT SYSTEM =====")
@@ -28,7 +30,7 @@ class BankSystem:
         print("12. Sort by Balance")
         print("0. Exit")
 
-
+    "Handle user choice"
     def handle_user_choice(self, choice):
 
         if choice == "1":
@@ -43,6 +45,34 @@ class BankSystem:
         elif choice == "2":
             self.account_manager.display_all_accounts()
 
+        elif choice == "3":
+            print("search account selected")
+            account_number = input("Enter account number: ")
+            self.account_manager.search_by_account_number(account_number)
+
+        elif choice == "4":
+            account_number = input("Enter account number: ")
+
+                # Check account first
+            account = self.account_manager.bank.find_account(account_number)
+
+            if account is None:
+                print("Account not found!")
+
+            else:
+                print("Account found!")
+
+                name = input("Enter new name: ")
+                phone = input("Enter new phone: ")
+                address = input("Enter new address: ")
+
+                self.account_manager.update_customer_info( account_number, name, phone, address)           
+
+        elif choice == "5":
+            account_number = input("Enter account number: ")
+
+            self.account_manager.delete_account(account_number)
+
         elif choice == "6":
             account_number = input("Account number: ")
             amount = input("Amount: ")
@@ -55,26 +85,34 @@ class BankSystem:
             account_number = input("Account number: ")
             amount = input("Amount: ")
 
-            self.transaction_manager.withdraw (account_number, amount )
+            self.transaction_manager.withdraw(
+                account_number, amount
+            )
 
         elif choice == "8":
             sender = input("From account: ")
             receiver = input("To account: ")
             amount = input("Amount: ")
 
-            self.transaction_manager.transfer( sender, receiver, amount )
+            self.transaction_manager.transfer(
+                sender, receiver, amount
+            )
 
         elif choice == "9":
             account_number = input("Account number: ")
 
-            balance = self.transaction_manager.check_balance(account_number)
+            balance = self.transaction_manager.check_balance(
+                account_number
+            )
 
             print("Balance:", balance)
 
         elif choice == "10":
             account_number = input("Account number: ")
 
-            self.report_manager.view_transaction_history(account_number)
+            self.report_manager.view_transaction_history(
+                account_number
+            )
 
         elif choice == "11":
             accounts = self.report_manager.sort_by_name()
@@ -82,7 +120,9 @@ class BankSystem:
             self.report_manager.display_sorted_accounts(accounts)
 
         elif choice == "12":
-            accounts = self.report_manager.sort_by_balance(descending=True)
+            accounts = self.report_manager.sort_by_balance(
+                descending=True
+            )
 
             self.report_manager.display_sorted_accounts(accounts)
 
@@ -91,14 +131,15 @@ class BankSystem:
             print("Thank you for using our Bank System!")
 
         else:
-            print("Invalid choice!")
+            print("Invalid choice! Please try again.")
 
+    # Run the banking system
     def run(self):
 
         while self.running:
 
             self.show_menu()
 
-            choice = input("Choose operation: ")
+            choice = input("Choose operation: ").strip()
 
             self.handle_user_choice(choice)

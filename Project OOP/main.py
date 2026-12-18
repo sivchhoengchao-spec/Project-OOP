@@ -1,9 +1,9 @@
+
 from core.bank import Bank
-from models.bank_account import BankAccount
 from services.account_manager import AccountManager
 from services.transaction_manager import TransactionManager
 from services.report_manager import ReportManager
-import services.Data_manager
+from services.Data_manager import data_manager
 from core.bank_system import BankSystem
 
 
@@ -22,15 +22,24 @@ def main():
         transaction_manager
     )
 
-    data_manager = Data_manager( bank, transaction_manager )
+    # Step 3: Create DataManager object
+    data_manager_obj = data_manager(
+        bank,
+        transaction_manager
+    )
 
-    "Step 3: Load saved data"
-    data_manager.DataManager_load_data()
+    # Step 4: Load saved data
+    data_manager_obj.DataManager_load_data()
 
-    " Step 4: Create BankSystem object"
-    bank_system = BankSystem( account_manager,transaction_manager, report_manager, data_manager)
+    # Step 5: Create BankSystem object
+    bank_system = BankSystem(
+        account_manager,
+        transaction_manager,
+        report_manager,
+        data_manager_obj
+    )
 
-    # Step 5: Run the banking system
+    # Step 6: Run banking system
     try:
         bank_system.run()
 
@@ -38,12 +47,9 @@ def main():
         print("\nProgram interrupted.")
 
     finally:
+        # Step 7: Save data before closing
+        data_manager_obj.DataManager_save_data()
 
-        " Step 6: Save data before closing"
-        data_manager.save_data()
 
-
-" Main program"
 if __name__ == "__main__":
-
     main()

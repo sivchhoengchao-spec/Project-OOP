@@ -1,31 +1,77 @@
-from core.bank import Bank
 import json
-import os
+from pathlib import Path
 
-class Data_manager:
+from models.bank_account import BankAccount
+from models.customer import Customer
+from pathlib import Path
+import json
 
-    def __init__(self, bank , transaction_manager):
-        
+class data_manager:
+
+    def __init__(self, bank, transaction_manager):
         self.bank = bank
         self.transaction_manager = transaction_manager
-    
+
+        BASE_DIR = Path(__file__).resolve().parent.parent
+        self.accounts_file = BASE_DIR / "accounts.json"
+
+    # Load data
     def DataManager_load_data(self):
 
-        "load the data from the JSON file"
-        try:
+        print("File location:", self.accounts_file)
 
-            with open("accounts.json", "r") as file:
+        try:
+            with open(self.accounts_file, "r") as file:
                 data = json.load(file)
-            
-            return data
+
+            print("JSON data:", data)
+
+            for item in data:
+                customer = Customer(
+                    customer_id=item["customer"]["customer_id"],
+                    name=item["customer"]["name"],
+                    phone=item["customer"]["phone"],
+                    address=item["customer"]["address"]
+                )
+
+                account = BankAccount(
+                    account_number=item["account_number"],
+                    customer=customer,
+                    balance=item["balance"]
+                )
+
+                self.bank.add_account(account)
+
+            print("Total loaded:", len(self.bank.get_all_accounts()))
 
         except FileNotFoundError:
-            print("File not found.")
-            return []
+            print("File not found!")
 
+        except json.JSONDecodeError:
+            print("JSON file is empty or invalid.")
+    # Save data
     def DataManager_save_data(self):
 
-        "save the data to the JSON file"
-        if os.path.exists("accounts.json"):
-            with open("accounts.json", "w") as file:
-                json.dump(self.accounts, file, indent=4)
+        accounts_data = []
+
+        for account in self.bank.get_all_accounts():
+
+            account_data = {
+                "account_number": account.account_number,
+                "balance": str(account.balance),
+
+                "customer": {
+                    "customer_id": account.customer.customer_id,
+                    "name": account.customer.name,
+                    "phone": account.customer.phone,
+                    "address": account.customer.address
+                }
+            }
+
+            accounts_data.append(account_data)
+
+        with open(self.accounts_file, "w") as file:
+            json.dump(accounts_data, file, indent=4)
+
+        print("Data saved successfully!")
+

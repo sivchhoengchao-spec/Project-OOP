@@ -43,19 +43,35 @@ class AccountManager:
 
     # Display all accounts
     def display_all_accounts(self):
-
         accounts = self.bank.get_all_accounts()
 
-        return accounts
+        if not accounts:
+            print("No accounts found.")
+            return
 
-    # Search by account number
+        for account in accounts:
+            print("-------------------------")
+            print("Account Number:", account.account_number)
+            print("Customer Name:", account.customer.name)
+            print("Phone:", account.customer.phone)
+            print("Address:", account.customer.address)
+
+       
+    "Search by account number"
     def search_by_account_number(self, account_number):
 
         account = self.bank.find_account(account_number)
 
-        return account
+        if account:
+            print("Account Number:", account.account_number)
+            print("Customer Name:", account.customer.name)
+            print("Phone:", account.customer.phone)
+            print("Address:", account.customer.address)
+        else:
+            print("Account not found!")
 
-    # Search by customer name
+
+    "Search by customer name"
     def search_by_customer_name(self, name):
 
         accounts = self.bank.get_all_accounts()
@@ -81,6 +97,7 @@ class AccountManager:
         account = self.bank.find_account(account_number)
 
         if account is None:
+            print("account is not fuound")
             return False
 
         account.customer.update_information(

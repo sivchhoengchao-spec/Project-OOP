@@ -1,0 +1,32 @@
+[
+    {
+        "account_number": "000000000",
+        "balance": "0",
+        "customer": {
+            "customer_id": "CUS000000000",
+            "name": "piheng",
+            "phone": "012121212",
+            "address": "hengheng168@gmail.com"
+        }
+    },
+    {
+        "account_number": "000000001",
+        "balance": "0",
+        "customer": {
+            "customer_id": "CUS000000001",
+            "name": "jing",
+            "phone": "021432434",
+            "address": "jfidfjioejff"
+        }
+    },
+    {
+        "account_number": "000000002",
+        "balance": "0",
+        "customer": {
+            "customer_id": "CUS000000002",
+            "name": "jing",
+            "phone": "012431431",
+            "address": "dnfjwdnfwj"
+        }
+    }
+]

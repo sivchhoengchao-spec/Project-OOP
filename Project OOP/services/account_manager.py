@@ -48,13 +48,26 @@ class AccountManager:
             print("No accounts found.")
             return
 
-        for account in accounts:
-            print("-------------------------")
-            print("Account Number:", account.account_number)
-            print("Customer Name:", account.customer.name)
-            print("Phone:", account.customer.phone)
-            print("Address:", account.customer.address)
+    # Table header
+        print("=" * 85)
+        print(
+            f"{'Account Number':<18}"
+            f"{'Name':<20}"
+            f"{'Phone Number':<18}"
+            f"{'Address':<25}"
+        )
+        print("=" * 85)
 
+    # Table data
+        for account in accounts:
+            print(
+                f"{account.account_number:<18}"
+                f"{account.customer.name:<20}"
+                f"{account.customer.phone:<18}"
+                f"{account.customer.address:<25}"
+            )
+
+        print("=" * 85)
        
     "Search by account number"
     def search_by_account_number(self, account_number):

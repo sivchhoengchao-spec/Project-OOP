@@ -75,7 +75,7 @@ class BankSystem:
 
         elif choice == "6":
             account_number = input("Account number: ")
-            amount = input("Amount: ")
+            amount = float(input("Amount: "))
 
             self.transaction_manager.deposit(
                 account_number, amount
@@ -83,21 +83,26 @@ class BankSystem:
 
         elif choice == "7":
             account_number = input("Account number: ")
-            amount = input("Amount: ")
+            try:
+                amount = float(input("Amount: "))
+            except ValueError:
+                print("Invalid amount!")
+                return
 
-            self.transaction_manager.withdraw(
-                account_number, amount
-            )
+            self.transaction_manager.withdraw( account_number, amount)
 
         elif choice == "8":
             sender = input("From account: ")
             receiver = input("To account: ")
-            amount = input("Amount: ")
 
-            self.transaction_manager.transfer(
-                sender, receiver, amount
-            )
+            try:
+                amount = float(input("Amount: "))
+            except ValueError:
+                print("Invalid amount!")
+                return
 
+            self.transaction_manager.transfer( sender, receiver, amount )
+        
         elif choice == "9":
             account_number = input("Account number: ")
 

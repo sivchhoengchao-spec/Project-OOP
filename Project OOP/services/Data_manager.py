@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-
 from models.bank_account import BankAccount
 from models.customer import Customer
 from pathlib import Path

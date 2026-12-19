@@ -1,29 +1,44 @@
+
 import json
 from pathlib import Path
+
 from models.bank_account import BankAccount
 from models.customer import Customer
 
 class data_manager:
 
-    def __init__(self, bank, transaction_manager):
+    def __init__(self, bank, transaction_manager=None):
+
         self.bank = bank
         self.transaction_manager = transaction_manager
 
-        DATA = Path(__file__).resolve().parent.parent
-        self.accounts_file = DATA / "accounts.json"
+        # Get Project Root Folder
+        BASE_DIR = Path(__file__).resolve().parent.parent
 
+        # Connect to data/accounts.json
+        self.accounts_file = BASE_DIR / "data" / "accounts.json"
 
-    # Load data
+        print("JSON File Path:", self.accounts_file)
+
+        if not self.accounts_file.exists():
+            raise FileNotFoundError(
+                f"accounts.json not found: {self.accounts_file}"
+            )
+
+    # Load Data
     def DataManager_load_data(self):
-        print("File location:", self.accounts_file)
+
+        print("\nLoading account data...")
 
         try:
-            with open(self.accounts_file, "r") as file:
+            with open(self.accounts_file, "r", encoding="utf-8") as file:
                 data = json.load(file)
 
-            print("JSON data:", data)
+            if not isinstance(data, list):
+                raise ValueError("JSON data must be a list!")
 
             for item in data:
+
                 customer = Customer(
                     customer_id=item["customer"]["customer_id"],
                     name=item["customer"]["name"],
@@ -39,17 +54,24 @@ class data_manager:
 
                 self.bank.add_account(account)
 
-            print("Total loaded:", len(self.bank.get_all_accounts()))
-
-        except FileNotFoundError:
-            print("File not found!")
+            print("Data loaded successfully!")
+            print("Total accounts:", len(self.bank.get_all_accounts()))
 
         except json.JSONDecodeError:
             print("JSON file is empty or invalid!")
 
+        except KeyError as error:
+            print("Missing JSON field:", error)
 
-        # Save data
+        except (ValueError, TypeError) as error:
+            print("Invalid data:", error)
+
+        except OSError as error:
+            print("File error:", error)
+
+    # Save Data
     def DataManager_save_data(self):
+
         accounts_data = []
 
         for account in self.bank.get_all_accounts():
@@ -58,7 +80,7 @@ class data_manager:
                 "account_number": account.account_number,
                 "balance": str(account.balance),
 
-                "customer":{
+                "customer": {
                     "customer_id": account.customer.customer_id,
                     "name": account.customer.name,
                     "phone": account.customer.phone,
@@ -68,8 +90,18 @@ class data_manager:
 
             accounts_data.append(account_data)
 
-        with open(self.accounts_file, "w") as file:
-            json.dump(accounts_data, file, indent=4)
+        try:
+            with open(self.accounts_file, "w", encoding="utf-8") as file:
 
-        print("Data saved successfully!")
+                json.dump(
+                    accounts_data,
+                    file,
+                    indent=4,
+                    ensure_ascii=False
+                )
 
+            print("Data saved successfully!")
+            print("Saved location:", self.accounts_file)
+
+        except OSError as error:
+            print("Error saving data:", error)

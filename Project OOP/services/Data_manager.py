@@ -1,11 +1,7 @@
 import json
 from pathlib import Path
-
-    
 from models.bank_account import BankAccount
 from models.customer import Customer
-from pathlib import Path
-import json
 
 class data_manager:
 
@@ -13,13 +9,12 @@ class data_manager:
         self.bank = bank
         self.transaction_manager = transaction_manager
 
-        BASE_DIR = Path(__file__).resolve().parent.parent
-        self.accounts_file = BASE_DIR / "accounts.json"
+        DATA = Path(__file__).resolve().parent.parent
+        self.accounts_file = DATA / "accounts.json"
+
 
     # Load data
-
     def DataManager_load_data(self):
-
         print("File location:", self.accounts_file)
 
         try:
@@ -51,9 +46,10 @@ class data_manager:
 
         except json.JSONDecodeError:
             print("JSON file is empty or invalid!")
+
+
         # Save data
     def DataManager_save_data(self):
-
         accounts_data = []
 
         for account in self.bank.get_all_accounts():
@@ -62,7 +58,7 @@ class data_manager:
                 "account_number": account.account_number,
                 "balance": str(account.balance),
 
-                "customer": {
+                "customer":{
                     "customer_id": account.customer.customer_id,
                     "name": account.customer.name,
                     "phone": account.customer.phone,

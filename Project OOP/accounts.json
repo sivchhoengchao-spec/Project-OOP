@@ -1,7 +1,7 @@
 [
     {
         "account_number": "000000001",
-        "balance": "800",
+        "balance": "2000.0",
         "customer": {
             "customer_id": "CUS000000001",
             "name": "Kazuno",
@@ -11,12 +11,22 @@
     },
     {
         "account_number": "000000002",
-        "balance": "1000",
+        "balance": "1000.0",
         "customer": {
             "customer_id": "CUS000000002",
-            "name": "Chhun Sorphorn",
+            "name": "Dori",
             "phone": "012586796",
             "address": "Phnom Penh"
+        }
+    },
+    {
+        "account_number": "000000000",
+        "balance": "4300.0",
+        "customer": {
+            "customer_id": "CUS000000000",
+            "name": "Miki",
+            "phone": "089636997",
+            "address": "PreyVeng"
         }
     }
 ]

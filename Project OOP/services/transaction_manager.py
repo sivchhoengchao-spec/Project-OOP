@@ -1,24 +1,104 @@
+
 from models.transaction import Transaction
 
-from datetime import date
 from datetime import datetime
+from pathlib import Path
+import json
+
 
 class TransactionManager:
 
     def __init__(self, bank):
+
         self.bank = bank
         self.transactions = []
         self.transaction_id = 1
-        self.date = date.today()
 
+        BASE_DIR = Path(__file__).resolve().parent.parent
+        self.transactions_file = BASE_DIR / "data" / "transactions.json"
+
+        # Create JSON file if it does not exist
+        self.transactions_file.parent.mkdir(
+            parents=True, exist_ok=True
+        )
+
+        if not self.transactions_file.exists():
+            self.transactions_file.write_text(
+                "[]", encoding="utf-8"
+            )
+
+        # Load old transaction history
+        self.load_transactions()
 
     # Get current date and time
     def get_current_date(self):
         return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
+    # Load transactions from JSON
+    def load_transactions(self):
+
+        try:
+            with open(self.transactions_file, "r", encoding="utf-8") as file:
+                data = json.load(file)
+
+            self.transactions = []
+
+            for item in data:
+                transaction = Transaction(
+                    item["transaction_id"],
+                    item["account_number"],
+                    item["transaction_type"],
+                    float(item["amount"]),
+                    item["date"],
+                    item["description"]
+                )
+
+                self.transactions.append(transaction)
+
+            if self.transactions:
+                self.transaction_id = max(
+                    int(t.transaction_id)
+                    for t in self.transactions
+                ) + 1
+
+            print("Transaction history loaded successfully!")
+
+        except (json.JSONDecodeError, KeyError, ValueError) as error:
+            print("Error loading transaction history:", error)
+
+    # Save transactions to JSON
+    def save_transactions(self):
+
+        data = []
+
+        for transaction in self.transactions:
+
+            data.append({
+                "transaction_id": transaction.transaction_id,
+                "account_number": transaction.account_number,
+                "transaction_type": transaction.transaction_type,
+                "amount": transaction.amount,
+                "date": transaction.date,
+                "description": transaction.description
+            })
+
+        try:
+            with open(self.transactions_file, "w", encoding="utf-8") as file:
+                json.dump(data, file, indent=4, ensure_ascii=False)
+
+        except OSError as error:
+            print("Error saving transactions:", error)
+
+    # Add transaction and save immediately
+    def add_transaction(self, transaction):
+
+        self.transactions.append(transaction)
+        self.transaction_id += 1
+        self.save_transactions()
 
     # Deposit
     def deposit(self, account_number, amount):
+
         account = self.bank.find_account(account_number)
 
         if account is None:
@@ -27,7 +107,6 @@ class TransactionManager:
 
         try:
             amount = float(amount)
-
         except (ValueError, TypeError):
             print("Please enter a valid number!")
             return
@@ -40,19 +119,20 @@ class TransactionManager:
 
         transaction = Transaction(
             self.transaction_id,
+            account_number,
             "Deposit",
             amount,
             self.get_current_date(),
             "Money deposited"
         )
 
-        self.transactions.append(transaction)
-        self.transaction_id += 1
+        self.add_transaction(transaction)
 
         print("Deposit successful!")
 
     # Withdraw
     def withdraw(self, account_number, amount):
+
         account = self.bank.find_account(account_number)
 
         if account is None:
@@ -61,7 +141,6 @@ class TransactionManager:
 
         try:
             amount = float(amount)
-
         except (ValueError, TypeError):
             print("Invalid amount!")
             return
@@ -78,14 +157,14 @@ class TransactionManager:
 
         transaction = Transaction(
             self.transaction_id,
+            account_number,
             "Withdraw",
             amount,
             self.get_current_date(),
             "Money withdrawn"
         )
 
-        self.transactions.append(transaction)
-        self.transaction_id += 1
+        self.add_transaction(transaction)
 
         print("Withdrawal successful!")
 
@@ -101,7 +180,6 @@ class TransactionManager:
 
         try:
             amount = float(amount)
-
         except (ValueError, TypeError):
             print("Invalid amount!")
             return
@@ -121,33 +199,35 @@ class TransactionManager:
         sender.withdraw(amount)
         receiver.deposit(amount)
 
+        # Transfer Out
         transaction1 = Transaction(
             self.transaction_id,
+            from_account,
             "Transfer Out",
             amount,
             self.get_current_date(),
             f"Transferred to account {to_account}"
         )
 
-        self.transaction_id += 1
+        self.add_transaction(transaction1)
 
+        # Transfer In
         transaction2 = Transaction(
             self.transaction_id,
+            to_account,
             "Transfer In",
             amount,
             self.get_current_date(),
             f"Received from account {from_account}"
         )
 
-        self.transaction_id += 1
-
-        self.transactions.append(transaction1)
-        self.transactions.append(transaction2)
+        self.add_transaction(transaction2)
 
         print("Transfer successful!")
 
     # Check Balance
     def check_balance(self, account_number):
+
         account = self.bank.find_account(account_number)
 
         if account is None:
@@ -158,16 +238,14 @@ class TransactionManager:
 
     # Get Transaction History
     def get_transaction_history(self, account_number):
-        account = self.bank.find_account(account_number)
-
-        if account is None:
-            print("Account not found!")
-            return
 
         history = []
 
         for transaction in self.transactions:
-            if transaction.account_number == account_number:
+
+            print("DEBUG:", vars(transaction))
+
+            if getattr(transaction, "account_number", None) == account_number:
                 history.append(transaction)
 
         return history

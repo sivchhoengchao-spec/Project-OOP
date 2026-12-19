@@ -1,7 +1,7 @@
 [
     {
         "account_number": "000000001",
-        "balance": "2000.0",
+        "balance": "3200.0",
         "customer": {
             "customer_id": "CUS000000001",
             "name": "Kazuno",

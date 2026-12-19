@@ -1,0 +1,10 @@
+[
+    {
+        "transaction_id": 1,
+        "account_number": "000000001",
+        "transaction_type": "Deposit",
+        "amount": 600.0,
+        "date": "2026-12-19 14:18:57",
+        "description": "Money deposited"
+    }
+]

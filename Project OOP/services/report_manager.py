@@ -1,53 +1,75 @@
-from core.bank import Bank
-from services.transaction_manager import TransactionManager
- 
+
 class ReportManager:
 
     def __init__(self, bank, transaction_manager):
         self.bank = bank
         self.transaction_manager = transaction_manager
 
-
+    # Display transaction history
     def view_transaction_history(self, account_number):
 
-        # Step 1: Find the account
         account = self.bank.find_account(account_number)
 
         if account is None:
             print("Account not found.")
             return
 
-        # Get the transaction history
-        transactions = self.transaction_manager.get_transaction_history(account_number)
+        transactions = self.transaction_manager.get_transaction_history(
+            account_number
+        )
 
-        
-        # Display the transaction history
+        print("\n===== TRANSACTION HISTORY =====")
+        print("Account Number:", account_number)
+        print("----------------------------------------")
+
+        if not transactions:
+            print("No transaction history found.")
+            return
+
         for transaction in transactions:
-            print("Transaction ID:", transaction["id"])
-            print("Date:", transaction["date"])
-            print("Type:", transaction["type"])
-            print("Amount:", transaction["amount"])
+            transaction.display()
+            print("----------------------------------------")
 
-
+    # Sort accounts by customer name
     def sort_by_name(self):
 
-        #sort the accounts by customer name
-        return self.accounts.sort(key=lambda account: account.customer_name)
+        accounts = self.bank.get_all_accounts()
 
+        return sorted(
+            accounts,
+            key=lambda account: account.customer.name.lower()
+        )
 
-    def sorted_by_balance(self,accident = False):
+    # Sort accounts by balance
+    def sort_by_balance(self, descending=False):
 
-        # sort the accounts by balance
-        return self.accounts.sort(key=lambda account: account.balance, reverse=accident)
+        accounts = self.bank.get_all_accounts()
 
+        return sorted(
+            accounts,
+            key=lambda account: account.balance,
+            reverse=descending
+        )
 
+    # Display sorted accounts
     def display_sorted_accounts(self, accounts):
 
-        # Display the sorted accounts
-        for account in accounts:
-            print("Account Number:", account.account_number)
-            print("Customer Name:", account.customer_name)
-            print("Balance:", account.balance)
-            print("------------------------")
+        print("\n===== SORTED ACCOUNTS =====")
+        print("=" * 65)
 
-    
+        print(
+            f"{'Account Number':<18}"
+            f"{'Customer Name':<20}"
+            f"{'Balance':>15}"
+        )
+
+        print("=" * 65)
+
+        for account in accounts:
+            print(
+                f"{account.account_number:<18}"
+                f"{account.customer.name:<20}"
+                f"{account.balance:>15,.2f}"
+            )
+
+        print("=" * 65)

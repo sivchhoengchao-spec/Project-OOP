@@ -1,7 +1,7 @@
-
 from models.transaction import Transaction
-from datetime import datetime
 
+from datetime import date
+from datetime import datetime
 
 class TransactionManager:
 
@@ -9,14 +9,16 @@ class TransactionManager:
         self.bank = bank
         self.transactions = []
         self.transaction_id = 1
+        self.date = date.today()
+
 
     # Get current date and time
     def get_current_date(self):
         return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
+
     # Deposit
     def deposit(self, account_number, amount):
-
         account = self.bank.find_account(account_number)
 
         if account is None:
@@ -25,6 +27,7 @@ class TransactionManager:
 
         try:
             amount = float(amount)
+
         except (ValueError, TypeError):
             print("Please enter a valid number!")
             return
@@ -50,7 +53,6 @@ class TransactionManager:
 
     # Withdraw
     def withdraw(self, account_number, amount):
-
         account = self.bank.find_account(account_number)
 
         if account is None:
@@ -59,6 +61,7 @@ class TransactionManager:
 
         try:
             amount = float(amount)
+
         except (ValueError, TypeError):
             print("Invalid amount!")
             return
@@ -98,6 +101,7 @@ class TransactionManager:
 
         try:
             amount = float(amount)
+
         except (ValueError, TypeError):
             print("Invalid amount!")
             return
@@ -142,9 +146,18 @@ class TransactionManager:
 
         print("Transfer successful!")
 
+    # Check Balance
+    def check_balance(self, account_number):
+        account = self.bank.find_account(account_number)
+
+        if account is None:
+            print("Account not found!")
+            return
+
+        return account.balance
+
     # Get Transaction History
     def get_transaction_history(self, account_number):
-
         account = self.bank.find_account(account_number)
 
         if account is None:

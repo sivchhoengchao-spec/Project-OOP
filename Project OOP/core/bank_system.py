@@ -1,20 +1,16 @@
-
-
 class BankSystem:
 
     def __init__(self, account_manager, transaction_manager,
                  report_manager, data_manager):
-
         self.account_manager = account_manager
         self.transaction_manager = transaction_manager
         self.report_manager = report_manager
         self.data_manager = data_manager
-
         self.running = True
 
-    "Display menu"
-    def show_menu(self):
 
+    # Display menu
+    def show_menu(self):
         print("\n===== BANK MANAGEMENT SYSTEM =====")
         print("1. Create Account")
         print("2. Display All Accounts")
@@ -30,13 +26,14 @@ class BankSystem:
         print("12. Sort by Balance")
         print("0. Exit")
 
-    "Handle user choice"
+
+    '''Handle user choice'''
     def handle_user_choice(self, choice):
 
         if choice == "1":
-            name = input("Enter name: ")
-            phone = input("Enter phone: ")
-            address = input("Enter address: ")
+            name = input("\nEnter Name: ")
+            phone = input("Enter Phone Number: ")
+            address = input("Enter Address: ")
 
             self.account_manager.create_account(
                 name, phone, address
@@ -46,14 +43,15 @@ class BankSystem:
             self.account_manager.display_all_accounts()
 
         elif choice == "3":
-            print("search account selected")
-            account_number = input("Enter account number: ")
+            print("\nSearch account selected")
+            account_number = input("Enter Account Number: ")
+            
             self.account_manager.search_by_account_number(account_number)
 
         elif choice == "4":
-            account_number = input("Enter account number: ")
+            account_number = input("\nEnter Account Number: ")
 
-                # Check account first
+            # Check account first
             account = self.account_manager.bank.find_account(account_number)
 
             if account is None:
@@ -62,39 +60,50 @@ class BankSystem:
             else:
                 print("Account found!")
 
-                name = input("Enter new name: ")
-                phone = input("Enter new phone: ")
-                address = input("Enter new address: ")
+                name = input("Enter New Name: ")
+                phone = input("Enter New Phone Number: ")
+                address = input("Enter New Address: ")
 
-                self.account_manager.update_customer_info( account_number, name, phone, address)           
+                self.account_manager.update_customer_info(
+                    account_number, name, phone, address
+                    )           
 
         elif choice == "5":
-            account_number = input("Enter account number: ")
+            account_number = input("\nEnter Account Number: ")
 
             self.account_manager.delete_account(account_number)
 
         elif choice == "6":
-            account_number = input("Account number: ")
-            amount = float(input("Amount: "))
 
-            self.transaction_manager.deposit(
-                account_number, amount
-            )
+            account_number = input("\nAccount Number: ")
 
-        elif choice == "7":
-            account_number = input("Account number: ")
             try:
                 amount = float(input("Amount: "))
             except ValueError:
                 print("Invalid amount!")
                 return
 
-            self.transaction_manager.withdraw( account_number, amount)
+            self.transaction_manager.deposit(
+                account_number, amount
+            )
+
+        elif choice == "7":
+            account_number = input("\nAccount Number: ")
+
+            try:
+                amount = float(input("Amount: "))
+            except ValueError:
+                print("Invalid amount!")
+                return
+
+            self.transaction_manager.withdraw(
+                account_number, amount
+                )
 
         elif choice == "8":
-            sender = input("From account: ")
-            receiver = input("To account: ")
-
+            sender = input("\nFrom Account: ")
+            receiver = input("To Account: ")
+            
             try:
                 amount = float(input("Amount: "))
             except ValueError:
@@ -104,20 +113,16 @@ class BankSystem:
             self.transaction_manager.transfer( sender, receiver, amount )
         
         elif choice == "9":
-            account_number = input("Account number: ")
+            account_number = input("\nAccount Number: ")
 
-            balance = self.transaction_manager.check_balance(
-                account_number
-            )
+            balance = self.transaction_manager.check_balance(account_number)
 
             print("Balance:", balance)
 
         elif choice == "10":
-            account_number = input("Account number: ")
+            account_number = input("\nAccount Number: ")
 
-            self.report_manager.view_transaction_history(
-                account_number
-            )
+            self.report_manager.view_transaction_history(account_number)
 
         elif choice == "11":
             accounts = self.report_manager.sort_by_name()
@@ -125,9 +130,7 @@ class BankSystem:
             self.report_manager.display_sorted_accounts(accounts)
 
         elif choice == "12":
-            accounts = self.report_manager.sort_by_balance(
-                descending=True
-            )
+            accounts = self.report_manager.sort_by_balance(descending=True)
 
             self.report_manager.display_sorted_accounts(accounts)
 

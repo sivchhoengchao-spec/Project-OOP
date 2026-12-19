@@ -7,6 +7,7 @@ class Customer:
         self.address = address
 
     def update_information(self, name=None, phone=None, address=None):
+
         if name is not None:
             self.name = name
         if phone is not None:

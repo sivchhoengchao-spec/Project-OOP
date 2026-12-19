@@ -1,10 +1,10 @@
-
 from core.bank import Bank
+from core.bank_system import BankSystem
+
 from services.account_manager import AccountManager
+from services.Data_manager import data_manager
 from services.transaction_manager import TransactionManager
 from services.report_manager import ReportManager
-from services.Data_manager import data_manager
-from core.bank_system import BankSystem
 
 
 def main():
@@ -14,19 +14,11 @@ def main():
 
     # Step 2: Create Manager objects
     account_manager = AccountManager(bank)
-
     transaction_manager = TransactionManager(bank)
-
-    report_manager = ReportManager(
-        bank,
-        transaction_manager
-    )
+    report_manager = ReportManager(bank, transaction_manager)
 
     # Step 3: Create DataManager object
-    data_manager_obj = data_manager(
-        bank,
-        transaction_manager
-    )
+    data_manager_obj = data_manager(bank, transaction_manager)
 
     # Step 4: Load saved data
     data_manager_obj.DataManager_load_data()
